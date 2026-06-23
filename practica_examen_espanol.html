@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba Escrita II Periodo — Español 12°</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap');
+  :root {
+    --ink:#1a1a2e; --cream:#f8f4ed; --kafka-gold:#c9963a; --kafka-dark:#2d1b00;
+    --kafka-muted:#7a6040; --accent-red:#8b2e2e; --surface:#ffffff;
+    --border:#e0d6c4; --correct:#2d6a4f; --wrong:#8b2e2e;
+    --correct-bg:#d8f3dc; --wrong-bg:#fde8e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;}
+  .hero{background:var(--kafka-dark);color:var(--cream);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'"';font-family:'Playfair Display',serif;font-size:30rem;color:rgba(201,150,58,0.07);position:absolute;top:-8rem;left:50%;transform:translateX(-50%);pointer-events:none;line-height:1;}
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--kafka-gold);margin-bottom:0.75rem;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:0.5rem;}
+  .hero-sub{color:rgba(248,244,237,0.6);font-weight:300;font-size:1rem;margin-bottom:1.5rem;}
+  .hero-meta{display:inline-flex;gap:2rem;background:rgba(201,150,58,0.12);border:1px solid rgba(201,150,58,0.3);border-radius:4px;padding:0.6rem 1.5rem;font-size:0.85rem;color:var(--kafka-gold);}
+  .tabs{display:flex;background:var(--surface);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;}
+  .tab-btn{padding:1rem 1.2rem;font-family:'Source Sans 3',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;border:none;background:none;color:var(--kafka-muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color 0.2s,border-color 0.2s;}
+  .tab-btn:hover{color:var(--ink);}
+  .tab-btn.active{color:var(--kafka-gold);border-bottom-color:var(--kafka-gold);}
+  .section{display:none;padding:2.5rem 1.5rem;max-width:820px;margin:0 auto;}
+  .section.active{display:block;}
+  .topic-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--kafka-gold);border-radius:4px;padding:1.75rem;margin-bottom:1.5rem;}
+  .topic-card h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--kafka-dark);margin-bottom:0.75rem;}
+  .topic-card h3{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--kafka-gold);margin:1.25rem 0 0.4rem;}
+  .topic-card p{color:#444;margin-bottom:0.5rem;}
+  .topic-card ul{padding-left:1.4rem;color:#444;}
+  .topic-card ul li{margin-bottom:0.35rem;}
+  .example-box{background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:0.9rem 1.1rem;margin-top:0.75rem;font-size:0.92rem;}
+  .example-box strong{color:var(--kafka-dark);}
+  .arrow{color:var(--kafka-gold);font-weight:700;margin:0 0.4rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.3rem;color:var(--kafka-dark);}
+  .section-desc{color:var(--kafka-muted);font-size:0.9rem;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem;}
+  .chapter-divider{font-family:'Playfair Display',serif;font-size:1rem;color:var(--kafka-gold);border-bottom:1px solid var(--border);padding-bottom:0.4rem;margin:1.8rem 0 1rem;letter-spacing:0.05em;}
+  .question-block{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:1.25rem;}
+  .question-block .q-label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--kafka-muted);margin-bottom:0.5rem;}
+  .question-block .q-text{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:1rem;}
+  .q-text em{font-style:italic;color:var(--kafka-dark);}
+  .options{display:flex;flex-direction:column;gap:0.5rem;}
+  .opt-btn{text-align:left;padding:0.65rem 1rem;border:1.5px solid var(--border);border-radius:4px;background:var(--cream);font-family:'Source Sans 3',sans-serif;font-size:0.93rem;cursor:pointer;transition:border-color 0.15s,background 0.15s;color:var(--ink);}
+  .opt-btn:hover:not(:disabled){border-color:var(--kafka-gold);background:#fff8ed;}
+  .opt-btn.correct{background:var(--correct-bg);border-color:var(--correct);color:var(--correct);font-weight:600;}
+  .opt-btn.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong);}
+  .opt-btn:disabled{cursor:default;}
+  .feedback{margin-top:0.75rem;padding:0.65rem 1rem;border-radius:3px;font-size:0.88rem;display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--correct-bg);color:var(--correct);border-left:3px solid var(--correct);}
+  .feedback.err{background:var(--wrong-bg);color:var(--wrong);border-left:3px solid var(--wrong);}
+  .text-input-area{width:100%;min-height:80px;padding:0.65rem 0.85rem;border:1.5px solid var(--border);border-radius:4px;font-family:'Source Sans 3',sans-serif;font-size:0.93rem;background:var(--cream);color:var(--ink);resize:vertical;margin-bottom:0.5rem;}
+  .text-input-area:focus{outline:none;border-color:var(--kafka-gold);}
+  .check-btn{background:var(--kafka-dark);color:var(--kafka-gold);border:none;padding:0.6rem 1.4rem;font-family:'Source Sans 3',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:opacity 0.2s;}
+  .check-btn:hover{opacity:0.85;}
+  .score-banner{background:var(--kafka-dark);color:var(--kafka-gold);text-align:center;padding:1.25rem;border-radius:4px;margin-bottom:2rem;font-family:'Playfair Display',serif;font-size:1.3rem;display:none;}
+  .score-banner.show{display:block;}
+  .score-banner span{font-size:2rem;font-weight:900;}
+  .submit-all{display:block;width:100%;margin-top:2rem;padding:1rem;background:var(--accent-red);color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;border:none;border-radius:4px;cursor:pointer;transition:opacity 0.2s;}
+  .submit-all:hover{opacity:0.9;}
+  footer{text-align:center;padding:2rem;font-size:0.78rem;color:var(--kafka-muted);border-top:1px solid var(--border);margin-top:3rem;}
+  @media(max-width:600px){.hero-meta{flex-direction:column;gap:0.4rem;}.hero::before{font-size:16rem;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Materia: Español · Nivel: Duodécimo · Docente: Ileana Ortiz Monge</p>
+  <h1>Prueba Escrita<br>II Periodo</h1>
+  <p class="hero-sub">Valor porcentual: 25% · Fecha: martes 23 de junio</p>
+  <div class="hero-meta">
+    <span>📖 Resumen</span><span>✏️ Subordinadas (10)</span><span>🪲 Kafka (15)</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('resumen',this)">Resumen</button>
+  <button class="tab-btn" onclick="showTab('practica1',this)">Práctica: Subordinadas</button>
+  <button class="tab-btn" onclick="showTab('practica2',this)">Práctica: La Metamorfosis</button>
+</nav>
+
+<!-- ===== RESUMEN ===== -->
+<section class="section active" id="resumen">
+
+  <div class="topic-card">
+    <h2>Tema 1 · Oraciones Subordinadas Adjetivas (de relativo)</h2>
+    <p>Funcionan como adjetivos dentro de la oración: modifican a un sustantivo llamado <strong>antecedente</strong>. Se introducen con pronombres relativos: <em>que, quien, el cual, donde, cuyo…</em></p>
+    <h3>Tipos</h3>
+    <ul>
+      <li><strong>Especificativas</strong> (sin comas): limitan el significado del antecedente. <em>"Los alumnos que estudian aprueban."</em></li>
+      <li><strong>Explicativas</strong> (entre comas): añaden información adicional. <em>"Los alumnos, que estudian mucho, aprueban."</em></li>
+    </ul>
+    <h3>Pronombres relativos — cuándo usar cada uno</h3>
+    <ul>
+      <li><strong>que</strong> → personas o cosas (el más común)</li>
+      <li><strong>quien / quienes</strong> → solo personas</li>
+      <li><strong>donde</strong> → lugares</li>
+      <li><strong>cuyo/a/os/as</strong> → posesión (concuerda con lo poseído)</li>
+      <li><strong>el cual / la cual / los cuales</strong> → formal, cualquier antecedente</li>
+    </ul>
+    <h3>Sustitución: de subordinada a adjetivo equivalente</h3>
+    <p>Pasos: <strong>(1)</strong> Identifica la cláusula relativa · <strong>(2)</strong> Extrae la idea central · <strong>(3)</strong> Sustitúyela por adjetivo, participio o frase adjetiva.</p>
+    <div class="example-box"><strong>Ej. 1:</strong> "El libro <em>que no tiene fin</em>" → "El libro <em>interminable</em>"</div>
+    <div class="example-box"><strong>Ej. 2:</strong> "Los documentos <em>que llegaron ayer</em>" → "Los documentos <em>llegados ayer</em>"</div>
+    <div class="example-box"><strong>Ej. 3:</strong> "La profesora <em>que enseña con dedicación</em>" → "La profesora <em>dedicada</em>"</div>
+    <div class="example-box"><strong>Ej. 4:</strong> "Un hombre <em>que no tiene miedo</em>" → "Un hombre <em>intrépido / valiente</em>"</div>
+    <div class="example-box"><strong>Ej. 5:</strong> "La carta <em>que fue escrita a mano</em>" → "La carta <em>escrita a mano / manuscrita</em>"</div>
+  </div>
+
+  <div class="topic-card">
+    <h2>Tema 2 · <em>La Metamorfosis</em> — Eventos clave por capítulo</h2>
+    <h3>Capítulo I — La transformación</h3>
+    <ul>
+      <li>Gregor Samsa despierta convertido en un <strong>insecto monstruoso</strong>.</li>
+      <li>Intenta levantarse para ir al trabajo; le cuesta mover el cuerpo nuevo.</li>
+      <li>El <strong>jefe de oficina</strong> llega a su casa para saber por qué no fue al trabajo.</li>
+      <li>Gregor abre la puerta con la boca; el jefe huye horrorizado.</li>
+      <li>El padre golpea a Gregor para que regrese a su cuarto y lo <strong>hiere con la puerta</strong>.</li>
+    </ul>
+    <h3>Capítulo II — El deterioro</h3>
+    <ul>
+      <li><strong>Grete</strong> (la hermana) se convierte en la única que cuida a Gregor: le lleva comida.</li>
+      <li>Gregor descubre que prefiere comida podrida y putrefacta — sus gustos cambiaron.</li>
+      <li>La madre ve a Gregor y se desmaya; el padre lo ataca tirándole <strong>manzanas</strong>.</li>
+      <li>Una manzana queda incrustada en la espalda de Gregor, causándole una herida grave.</li>
+      <li>La familia retira los muebles del cuarto de Gregor para darle más espacio — él se resiste porque quiere conservar su humanidad.</li>
+    </ul>
+    <h3>Capítulo III — El abandono y la muerte</h3>
+    <ul>
+      <li>La familia alquila un cuarto a <strong>tres huéspedes</strong> por necesidad económica.</li>
+      <li>Grete toca el violín; Gregor sale atraído por la <strong>música</strong> — último lazo con su humanidad.</li>
+      <li>Los huéspedes ven a Gregor y se van sin pagar; la familia entra en crisis.</li>
+      <li>Grete declara que deben <strong>deshacerse de él</strong>: "ya no es nuestro hermano".</li>
+      <li>Gregor regresa a su cuarto por voluntad propia y <strong>muere</strong> al amanecer, pensando en su familia con ternura.</li>
+      <li>La familia siente <strong>alivio</strong> tras su muerte; salen a pasear y planean un futuro mejor.</li>
+      <li>La obra cierra con la imagen de Grete, que ha crecido y se ha convertido en una mujer joven.</li>
+    </ul>
+
+    <h3>Personajes principales</h3>
+    <ul>
+      <li><strong>Gregor Samsa:</strong> protagonista; viajante de comercio que sostiene a su familia. Tras su transformación, es marginado.</li>
+      <li><strong>Grete:</strong> hermana; inicialmente compasiva, termina rechazándolo. Su arco representa la pérdida de inocencia.</li>
+      <li><strong>El padre:</strong> autoritario, agresivo con Gregor; recupera el trabajo y autoridad tras la transformación.</li>
+      <li><strong>La madre:</strong> afectuosa pero débil; no puede enfrentarse a la realidad de Gregor.</li>
+    </ul>
+
+    <h3>Temas y símbolos</h3>
+    <ul>
+      <li>🪲 <strong>El insecto:</strong> alienación, pérdida de identidad, deshumanización laboral.</li>
+      <li>🍎 <strong>Las manzanas:</strong> agresión paterna, violencia familiar, rechazo.</li>
+      <li>🎵 <strong>La música:</strong> último vínculo de Gregor con su humanidad.</li>
+      <li>🚪 <strong>La puerta:</strong> barrera entre Gregor y el mundo; inclusión vs. exclusión.</li>
+      <li>🏠 <strong>El cuarto:</strong> encierro, marginalización, pérdida progresiva de espacio vital.</li>
+    </ul>
+  </div>
+
+  <div class="topic-card">
+    <h2>Tema 3 · Análisis con citas — Modelo</h2>
+    <h3>Estructura del párrafo analítico</h3>
+    <div class="example-box">
+      <strong>1. Afirmación:</strong> plantea tu tesis sobre la obra.<br>
+      <strong>2. Cita:</strong> copia textual entre comillas (mínimo 1).<br>
+      <strong>3. Análisis:</strong> explica qué significa la cita en el texto.<br>
+      <strong>4. Contexto vanguardista:</strong> vincula con el Expresionismo / época.
+    </div>
+    <h3>Citas clave para memorizar</h3>
+    <ul>
+      <li><em>"Al despertar Gregor Samsa una mañana, tras un sueño intranquilo, se encontró en su cama convertido en un monstruoso insecto."</em> — Apertura, Cap. I.</li>
+      <li><em>"¿Qué pasaría si dijera que sí? [...] No, no podía ser abandonado."</em> — Gregor reflexiona sobre su familia, Cap. III.</li>
+      <li><em>"Hay que intentar deshacerse de eso."</em> — Grete sobre Gregor, Cap. III.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PRÁCTICA 1: SUBORDINADAS (10 preguntas) ===== -->
+<section class="section" id="practica1">
+  <h2 class="section-title">Práctica: Oraciones Subordinadas Adjetivas</h2>
+  <p class="section-desc">10 preguntas sobre sustitución, tipos e identificación de oraciones subordinadas adjetivas. Selecciona la respuesta correcta.</p>
+  <div id="score1" class="score-banner"></div>
+
+  <div class="question-block" id="s1">
+    <p class="q-label">Pregunta 1 · Sustitución</p>
+    <p class="q-text">"El libro <em>que no tiene fin</em> me fascina." — Elige la sustitución correcta.</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s1',false,'Aunque cercano, <em>inacabable</em> es menos preciso que <em>interminable</em> para "que no tiene fin".')">El libro <strong>inacabable</strong> me fascina.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s1',true,'¡Correcto! <em>Interminable</em> equivale perfectamente a "que no tiene fin".')">El libro <strong>interminable</strong> me fascina.</button>
+      <button class="opt-btn" onclick="check(this,'s1',false,'"Sin páginas" cambia el significado original.')">El libro <strong>sin páginas</strong> me fascina.</button>
+      <button class="opt-btn" onclick="check(this,'s1',false,'Esta opción sigue siendo una subordinada, no la sustituye.')">El libro <strong>que fue escrito</strong> me fascina.</button>
+    </div>
+    <div class="feedback" id="fb-s1"></div>
+  </div>
+
+  <div class="question-block" id="s2">
+    <p class="q-label">Pregunta 2 · Sustitución con participio</p>
+    <p class="q-text">"Los documentos <em>que llegaron ayer</em> están sobre la mesa."</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s2',false,'"Importantes" no equivale a "que llegaron ayer".')">Los documentos <strong>importantes</strong> están sobre la mesa.</button>
+      <button class="opt-btn" onclick="check(this,'s2',false,'"Recientes" no especifica que llegaron exactamente ayer.')">Los documentos <strong>recientes</strong> están sobre la mesa.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s2',true,'¡Correcto! El participio <em>llegados ayer</em> sustituye la subordinada con precisión.')">Los documentos <strong>llegados ayer</strong> están sobre la mesa.</button>
+      <button class="opt-btn" onclick="check(this,'s2',false,'"Urgentes" agrega un significado que no estaba en el original.')">Los documentos <strong>urgentes</strong> están sobre la mesa.</button>
+    </div>
+    <div class="feedback" id="fb-s2"></div>
+  </div>
+
+  <div class="question-block" id="s3">
+    <p class="q-label">Pregunta 3 · Sustitución</p>
+    <p class="q-text">"La profesora <em>que enseña con dedicación</em> inspira a sus alumnos."</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s3',false,'"Experta" no captura la idea de dedicación en la enseñanza.')">La profesora <strong>experta</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s3',true,'¡Correcto! <em>Dedicada</em> recoge exactamente el significado de "que enseña con dedicación".')">La profesora <strong>dedicada</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" onclick="check(this,'s3',false,'"Amable" no equivale a "que enseña con dedicación".')">La profesora <strong>amable</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" onclick="check(this,'s3',false,'Esta opción sigue siendo una subordinada diferente.')">La profesora <strong>que trabaja mucho</strong> inspira a sus alumnos.</button>
+    </div>
+    <div class="feedback" id="fb-s3"></div>
+  </div>
+
+  <div class="question-block" id="s4">
+    <p class="q-label">Pregunta 4 · Tipo de subordinada</p>
+    <p class="q-text">¿Cuál de las siguientes oraciones contiene una subordinada adjetiva <strong>explicativa</strong>?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s4',false,'Sin comas: es especificativa; limita a cuáles alumnos se refiere.')">Los alumnos <em>que estudian</em> aprueban.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s4',true,'¡Correcto! Las comas indican que es explicativa: añade información extra sobre todos los alumnos.')">Los alumnos, <em>que estudian mucho</em>, aprueban.</button>
+      <button class="opt-btn" onclick="check(this,'s4',false,'Esta oración no tiene ninguna subordinada adjetiva.')">Los alumnos aprueban siempre.</button>
+      <button class="opt-btn" onclick="check(this,'s4',false,'Esta es una oración coordinada copulativa, no subordinada adjetiva.')">Los alumnos estudian y aprueban.</button>
+    </div>
+    <div class="feedback" id="fb-s4"></div>
+  </div>
+
+  <div class="question-block" id="s5">
+    <p class="q-label">Pregunta 5 · Pronombre relativo</p>
+    <p class="q-text">Completa con el pronombre relativo correcto:<br>"La ciudad ___ nació Kafka fue Praga."</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s5',false,'"Que" introduce personas o cosas, pero para referirse al lugar de nacimiento la opción correcta es otra.')">que</button>
+      <button class="opt-btn" onclick="check(this,'s5',false,'"Quien" se usa exclusivamente para personas.')">quien</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s5',true,'¡Correcto! "Donde" introduce lugares como antecedente.')">donde</button>
+      <button class="opt-btn" onclick="check(this,'s5',false,'"Cuyo" expresa posesión y no es adecuado aquí.')">cuyo</button>
+    </div>
+    <div class="feedback" id="fb-s5"></div>
+  </div>
+
+  <div class="question-block" id="s6">
+    <p class="q-label">Pregunta 6 · Sustitución</p>
+    <p class="q-text">"Un hombre <em>que no tiene miedo</em> enfrenta cualquier reto."</p>
+    <div class="options">
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s6',true,'¡Correcto! <em>Intrépido</em> (o <em>valiente</em>) equivale perfectamente a "que no tiene miedo".')">Un hombre <strong>intrépido</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" onclick="check(this,'s6',false,'"Fuerte" no equivale exactamente a "sin miedo".')">Un hombre <strong>fuerte</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" onclick="check(this,'s6',false,'"Inteligente" no está relacionado con la ausencia de miedo.')">Un hombre <strong>inteligente</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" onclick="check(this,'s6',false,'Esta opción sigue siendo una subordinada, no la sustituye.')">Un hombre <strong>que es valiente</strong> enfrenta cualquier reto.</button>
+    </div>
+    <div class="feedback" id="fb-s6"></div>
+  </div>
+
+  <div class="question-block" id="s7">
+    <p class="q-label">Pregunta 7 · Pronombre relativo (posesión)</p>
+    <p class="q-text">Selecciona el pronombre correcto:<br>"La escritora ___ novelas admiro ganó el premio."</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s7',false,'"Que" no expresa posesión.')">que</button>
+      <button class="opt-btn" onclick="check(this,'s7',false,'"Quien" es para personas, pero no expresa posesión.')">quien</button>
+      <button class="opt-btn" onclick="check(this,'s7',false,'"Donde" es para lugares.')">donde</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s7',true,'¡Correcto! "Cuyas" expresa posesión y concuerda en género y número con "novelas" (femenino plural).')">cuyas</button>
+    </div>
+    <div class="feedback" id="fb-s7"></div>
+  </div>
+
+  <div class="question-block" id="s8">
+    <p class="q-label">Pregunta 8 · Sustitución con participio</p>
+    <p class="q-text">"La carta <em>que fue escrita a mano</em> llegó a tiempo."</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s8',false,'"Urgente" agrega significado que no estaba en el original.')">La carta <strong>urgente</strong> llegó a tiempo.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s8',true,'¡Correcto! <em>Manuscrita</em> (escrita a mano) sustituye perfectamente la subordinada adjetiva.')">La carta <strong>manuscrita</strong> llegó a tiempo.</button>
+      <button class="opt-btn" onclick="check(this,'s8',false,'"Antigua" no equivale a "escrita a mano".')">La carta <strong>antigua</strong> llegó a tiempo.</button>
+      <button class="opt-btn" onclick="check(this,'s8',false,'Esta sigue siendo una subordinada diferente.')">La carta <strong>que era bonita</strong> llegó a tiempo.</button>
+    </div>
+    <div class="feedback" id="fb-s8"></div>
+  </div>
+
+  <div class="question-block" id="s9">
+    <p class="q-label">Pregunta 9 · Identificación del antecedente</p>
+    <p class="q-text">En la oración "Kafka escribió una novela <em>que cambió la literatura</em>", ¿cuál es el <strong>antecedente</strong> del pronombre relativo?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s9',false,'"Kafka" es el sujeto de la oración principal, no el antecedente del relativo.')">Kafka</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s9',true,'¡Correcto! "novela" es el sustantivo al que se refiere el pronombre relativo "que".')">novela</button>
+      <button class="opt-btn" onclick="check(this,'s9',false,'"literatura" es el complemento de la subordinada, no el antecedente.')">literatura</button>
+      <button class="opt-btn" onclick="check(this,'s9',false,'"que" es el pronombre relativo mismo, no el antecedente.')">que</button>
+    </div>
+    <div class="feedback" id="fb-s9"></div>
+  </div>
+
+  <div class="question-block" id="s10">
+    <p class="q-label">Pregunta 10 · Especificativa vs. Explicativa</p>
+    <p class="q-text">¿Cuál es la diferencia principal entre una subordinada adjetiva <strong>especificativa</strong> y una <strong>explicativa</strong>?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'s10',false,'Ambas pueden referirse a personas o cosas; eso no las distingue.')">La especificativa se refiere a personas y la explicativa a cosas.</button>
+      <button class="opt-btn" onclick="check(this,'s10',false,'No es una diferencia de pronombres relativos sino de función y puntuación.')">La especificativa usa "que" y la explicativa usa "quien".</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'s10',true,'¡Correcto! La especificativa (sin comas) restringe el significado del antecedente; la explicativa (con comas) solo añade información adicional.')">La especificativa limita el significado del antecedente; la explicativa añade información extra y va entre comas.</button>
+      <button class="opt-btn" onclick="check(this,'s10',false,'El tiempo verbal no es el criterio diferenciador.')">La especificativa está en presente y la explicativa en pasado.</button>
+    </div>
+    <div class="feedback" id="fb-s10"></div>
+  </div>
+
+  <button class="submit-all" onclick="submitSection('practica1',['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'],'score1')">Ver mi puntaje</button>
+</section>
+
+<!-- ===== PRÁCTICA 2: KAFKA (15 preguntas) ===== -->
+<section class="section" id="practica2">
+  <h2 class="section-title">Práctica: La Metamorfosis</h2>
+  <p class="section-desc">15 preguntas sobre eventos, personajes, símbolos, análisis y el vanguardismo. Incluye una pregunta de desarrollo escrito.</p>
+  <div id="score2" class="score-banner"></div>
+
+  <p class="chapter-divider">📖 Capítulo I — La transformación</p>
+
+  <div class="question-block" id="k1">
+    <p class="q-label">Pregunta 1 · Evento inicial</p>
+    <p class="q-text">¿Qué le ocurre a Gregor Samsa al inicio de la novela?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k1',false,'Gregor no pierde el trabajo al inicio; la transformación es lo que lo aleja del trabajo.')">Pierde su empleo como viajante de comercio.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k1',true,'¡Correcto! La primera oración de la novela establece que Gregor despierta convertido en un insecto monstruoso.')">Se despierta convertido en un insecto gigante.</button>
+      <button class="opt-btn" onclick="check(this,'k1',false,'La muerte de Gregor ocurre al final, en el capítulo III.')">Muere mientras duerme.</button>
+      <button class="opt-btn" onclick="check(this,'k1',false,'Gregor nunca se casa en la novela.')">Se casa y abandona a su familia.</button>
+    </div>
+    <div class="feedback" id="fb-k1"></div>
+  </div>
+
+  <div class="question-block" id="k2">
+    <p class="q-label">Pregunta 2 · Evento Cap. I</p>
+    <p class="q-text">¿Quién llega a casa de los Samsa para saber por qué Gregor no fue al trabajo?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k2',false,'El doctor aparece pero no es quien encabeza la visita por el trabajo.')">El médico de la empresa.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k2',true,'¡Correcto! El jefe de oficina (apoderado) llega personalmente a exigir explicaciones.')">El jefe de oficina (apoderado).</button>
+      <button class="opt-btn" onclick="check(this,'k2',false,'Los huéspedes no aparecen hasta el capítulo III.')">Los tres huéspedes.</button>
+      <button class="opt-btn" onclick="check(this,'k2',false,'Grete ya vive en la casa; no viene de afuera.')">La hermana Grete.</button>
+    </div>
+    <div class="feedback" id="fb-k2"></div>
+  </div>
+
+  <div class="question-block" id="k3">
+    <p class="q-label">Pregunta 3 · Acción Cap. I</p>
+    <p class="q-text">¿Cómo logra Gregor abrir la puerta de su habitación?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k3',false,'Sus manos ya no funcionan de esa manera tras la transformación.')">Con sus manos, como siempre.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k3',true,'¡Correcto! Gregor gira la llave con la boca, mostrando su adaptación instintiva al nuevo cuerpo.')">Con la boca, girando la llave.</button>
+      <button class="opt-btn" onclick="check(this,'k3',false,'Nadie le abre desde afuera en ese momento.')">La madre le abre desde afuera.</button>
+      <button class="opt-btn" onclick="check(this,'k3',false,'La puerta no se rompe; Gregor la abre con esfuerzo.')">Rompe la puerta con su cuerpo.</button>
+    </div>
+    <div class="feedback" id="fb-k3"></div>
+  </div>
+
+  <p class="chapter-divider">📖 Capítulo II — El deterioro</p>
+
+  <div class="question-block" id="k4">
+    <p class="q-label">Pregunta 4 · Personaje</p>
+    <p class="q-text">¿Quién cuida a Gregor al principio, llevándole comida y limpiando su habitación?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k4',false,'La madre intenta ayudar pero no puede enfrentarse a la realidad de Gregor.')">La madre.</button>
+      <button class="opt-btn" onclick="check(this,'k4',false,'El padre rechaza a Gregor desde el principio.')">El padre.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k4',true,'¡Correcto! Grete asume el rol de cuidadora al inicio, convirtiéndose en el puente entre Gregor y la familia.')">Grete, la hermana.</button>
+      <button class="opt-btn" onclick="check(this,'k4',false,'La criada tiene miedo de Gregor y pide que la dejen irse.')">La criada de la casa.</button>
+    </div>
+    <div class="feedback" id="fb-k4"></div>
+  </div>
+
+  <div class="question-block" id="k5">
+    <p class="q-label">Pregunta 5 · Evento Cap. II</p>
+    <p class="q-text">¿Qué le lanza el padre a Gregor en el capítulo II, causándole una herida grave?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k5',false,'No son piedras lo que el padre le arroja.')">Piedras.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k5',true,'¡Correcto! El padre arroja manzanas a Gregor; una queda incrustada en su espalda y le causa una herida que nunca sana.')">Manzanas.</button>
+      <button class="opt-btn" onclick="check(this,'k5',false,'No usa un bastón para atacarlo en este episodio.')">Un bastón.</button>
+      <button class="opt-btn" onclick="check(this,'k5',false,'El padre no usa zapatos para atacarle.')">Sus zapatos.</button>
+    </div>
+    <div class="feedback" id="fb-k5"></div>
+  </div>
+
+  <div class="question-block" id="k6">
+    <p class="q-label">Pregunta 6 · Evento Cap. II</p>
+    <p class="q-text">¿Por qué se retiran los muebles del cuarto de Gregor? ¿Cuál es la reacción de Gregor ante esto?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k6',false,'El padre no pide los muebles; es una decisión de la madre y Grete.')">El padre los necesita para su nueva oficina.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k6',true,'¡Correcto! Grete y la madre retiran los muebles para darle más espacio para trepar, pero Gregor se aferra al cuadro de la mujer porque representa su humanidad perdida.')">Grete y la madre los retiran para darle espacio, pero Gregor se resiste porque quiere conservar su humanidad.</button>
+      <button class="opt-btn" onclick="check(this,'k6',false,'Gregor no rompe los muebles; los muebles son retirados por la familia.')">Gregor los destruye en un ataque de rabia.</button>
+      <button class="opt-btn" onclick="check(this,'k6',false,'Los muebles no se venden; solo se sacan del cuarto.')">Los venden para pagar deudas.</button>
+    </div>
+    <div class="feedback" id="fb-k6"></div>
+  </div>
+
+  <p class="chapter-divider">📖 Capítulo III — El abandono y la muerte</p>
+
+  <div class="question-block" id="k7">
+    <p class="q-label">Pregunta 7 · Evento Cap. III</p>
+    <p class="q-text">¿Qué acontecimiento reúne a Gregor con su último lazo de humanidad antes de morir?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k7',false,'La comida ya no lo atrae como antes; sus gustos han cambiado radicalmente.')">Ver la comida que le trae Grete.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k7',true,'¡Correcto! Gregor sale de su cuarto atraído por el sonido del violín de Grete — la música es su último lazo con la humanidad.')">Escuchar a Grete tocar el violín.</button>
+      <button class="opt-btn" onclick="check(this,'k7',false,'El padre no toca música en la obra.')">Oír al padre cantar.</button>
+      <button class="opt-btn" onclick="check(this,'k7',false,'Los huéspedes lo ven pero no es lo que lo atrae afuera.')">Ver a los tres huéspedes cenar.</button>
+    </div>
+    <div class="feedback" id="fb-k7"></div>
+  </div>
+
+  <div class="question-block" id="k8">
+    <p class="q-label">Pregunta 8 · Evento Cap. III</p>
+    <p class="q-text">¿Qué declara Grete sobre Gregor en el capítulo III, marcando el punto de quiebre definitivo?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k8',false,'Grete no pide llevarlo al médico; ya lo considera algo ajeno a la familia.')">Que deben llevarlo al médico urgentemente.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k8',true,'¡Correcto! Grete declara que deben deshacerse de él y que "ya no es nuestro hermano", completando el rechazo familiar.')">Que deben deshacerse de él porque "ya no es su hermano".</button>
+      <button class="opt-btn" onclick="check(this,'k8',false,'Grete no propone venderlo; lo rechaza completamente.')">Que podrían venderlo a un circo.</button>
+      <button class="opt-btn" onclick="check(this,'k8',false,'Grete no ofrece perdonarlo; lo abandona definitivamente.')">Que le perdonará si regresa a ser humano.</button>
+    </div>
+    <div class="feedback" id="fb-k8"></div>
+  </div>
+
+  <div class="question-block" id="k9">
+    <p class="q-label">Pregunta 9 · Final de la obra</p>
+    <p class="q-text">¿Cómo reacciona la familia tras la muerte de Gregor?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k9',false,'La familia no llora ni siente culpa; experimenta alivio.')">Lloran desconsoladamente y se sienten culpables.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k9',true,'¡Correcto! La familia siente alivio y sale a pasear, planeando un futuro mejor; la escena final muestra a Grete convertida en una joven mujer.')">Sienten alivio y salen a pasear, pensando en el futuro.</button>
+      <button class="opt-btn" onclick="check(this,'k9',false,'No celebran con una fiesta; simplemente sienten alivio y retoman su vida.')">Organizan una fiesta para celebrar.</button>
+      <button class="opt-btn" onclick="check(this,'k9',false,'No llaman a la policía; la criada se deshace del cuerpo.')">Llaman a la policía para reportar la muerte.</button>
+    </div>
+    <div class="feedback" id="fb-k9"></div>
+  </div>
+
+  <p class="chapter-divider">🎭 Personajes, símbolos y análisis</p>
+
+  <div class="question-block" id="k10">
+    <p class="q-label">Pregunta 10 · Simbolismo</p>
+    <p class="q-text">¿Qué simbolizan las <strong>manzanas</strong> que el padre lanza a Gregor?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k10',false,'Las manzanas no simbolizan amor; representan violencia y rechazo.')">El amor paternal hacia su hijo.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k10',true,'¡Correcto! Las manzanas simbolizan la agresión, el rechazo y la violencia paterna; una queda incrustada como símbolo permanente de la herida familiar.')">La violencia y el rechazo del padre; la herida permanente de la marginalización familiar.</button>
+      <button class="opt-btn" onclick="check(this,'k10',false,'Las manzanas no tienen connotación religiosa en este contexto kafkiano.')">Un sacrificio religioso para purificar el hogar.</button>
+      <button class="opt-btn" onclick="check(this,'k10',false,'Las manzanas no son alimento en este contexto; son armas.')">El alimento que Gregor necesita para recuperarse.</button>
+    </div>
+    <div class="feedback" id="fb-k10"></div>
+  </div>
+
+  <div class="question-block" id="k11">
+    <p class="q-label">Pregunta 11 · Contexto vanguardista</p>
+    <p class="q-text">¿A qué movimiento literario pertenece Kafka y cuál es su corriente específica dentro del Vanguardismo?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k11',false,'El Surrealismo exploró el inconsciente y los sueños, pero Kafka se asocia más al Expresionismo.')">Vanguardismo / Surrealismo</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k11',true,'¡Correcto! Kafka es el máximo representante del Expresionismo: angustia existencial, alienación, lo absurdo y la denuncia del sistema burocrático.')">Vanguardismo / Expresionismo</button>
+      <button class="opt-btn" onclick="check(this,'k11',false,'El Dadaísmo era un movimiento de ruptura total con el arte, diferente al Expresionismo kafkiano.')">Vanguardismo / Dadaísmo</button>
+      <button class="opt-btn" onclick="check(this,'k11',false,'El Futurismo exaltaba la tecnología y la velocidad; lo opuesto al mundo de Kafka.')">Vanguardismo / Futurismo</button>
+    </div>
+    <div class="feedback" id="fb-k11"></div>
+  </div>
+
+  <div class="question-block" id="k12">
+    <p class="q-label">Pregunta 12 · Fases del análisis</p>
+    <p class="q-text">¿En qué fase del análisis literario se <strong>interpreta</strong> el significado profundo de la obra y se vincula con el Expresionismo?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k12',false,'La fase natural es la primera impresión, espontánea y emocional.')">Fase natural</button>
+      <button class="opt-btn" onclick="check(this,'k12',false,'La fase de ubicación contextualiza al autor y la época, no interpreta el significado profundo.')">Fase de ubicación</button>
+      <button class="opt-btn" onclick="check(this,'k12',false,'La fase analítica identifica elementos literarios internos, pero no es la interpretación final.')">Fase analítica</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k12',true,'¡Correcto! La fase interpretativa da el significado profundo, relaciona la obra con el contexto vanguardista y argumenta con citas.')">Fase interpretativa</button>
+    </div>
+    <div class="feedback" id="fb-k12"></div>
+  </div>
+
+  <div class="question-block" id="k13">
+    <p class="q-label">Pregunta 13 · Personaje — Arco de Grete</p>
+    <p class="q-text">¿Cómo cambia la actitud de Grete hacia Gregor a lo largo de la novela?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k13',false,'El arco de Grete es el contrario: comienza ayudando y termina rechazando a Gregor.')">Comienza rechazándolo y termina defendiéndolo.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k13',true,'¡Correcto! Grete pasa de ser la cuidadora compasiva en el Cap. I a la que pide deshacerse de él en el Cap. III, simbolizando la pérdida de inocencia y el triunfo del pragmatismo.')">Comienza cuidándolo con compasión y termina pidiendo que lo eliminen.</button>
+      <button class="opt-btn" onclick="check(this,'k13',false,'Grete no mantiene la misma actitud durante toda la obra.')">Mantiene siempre la misma actitud de indiferencia.</button>
+      <button class="opt-btn" onclick="check(this,'k13',false,'Grete no acepta a Gregor al final; lo rechaza definitivamente.')">Nunca lo cuida pero lo acepta al final.</button>
+    </div>
+    <div class="feedback" id="fb-k13"></div>
+  </div>
+
+  <div class="question-block" id="k14">
+    <p class="q-label">Pregunta 14 · Tema central</p>
+    <p class="q-text">¿Cuál es el tema central de <em>La Metamorfosis</em> desde la perspectiva expresionista?</p>
+    <div class="options">
+      <button class="opt-btn" onclick="check(this,'k14',false,'La aventura no es el tema; Gregor permanece encerrado en su cuarto casi toda la obra.')">La aventura y la búsqueda de identidad a través del viaje.</button>
+      <button class="opt-btn" onclick="check(this,'k14',false,'El amor romántico no es un tema de esta obra.')">El amor romántico imposible entre hermanos.</button>
+      <button class="opt-btn" data-correct="true" onclick="check(this,'k14',true,'¡Correcto! La alienación del individuo deshumanizado por el trabajo, el capitalismo y las relaciones utilitarias es el eje expresionista de la obra.')">La alienación y deshumanización del individuo en la sociedad capitalista moderna.</button>
+      <button class="opt-btn" onclick="check(this,'k14',false,'Si bien hay elementos kafkianos de pesadilla, el tema no se reduce a la angustia nocturna.')">El miedo a las pesadillas y los trastornos del sueño.</button>
+    </div>
+    <div class="feedback" id="fb-k14"></div>
+  </div>
+
+  <!-- Q15 OPEN -->
+  <div class="question-block" id="k15">
+    <p class="q-label">Pregunta 15 · Desarrollo escrito</p>
+    <p class="q-text">Escribe un párrafo de análisis (afirmación → cita → análisis → contexto vanguardista) sobre el <strong>abandono familiar</strong> en <em>La Metamorfosis</em>. Usa al menos una cita de la obra.</p>
+    <textarea class="text-input-area" id="open-k15" placeholder="Escribe tu párrafo de análisis aquí..."></textarea>
+    <button class="check-btn" onclick="checkOpen('k15')">Ver modelo de respuesta</button>
+    <div class="feedback" id="fb-k15"></div>
+  </div>
+
+  <button class="submit-all" onclick="submitSection('practica2',['k1','k2','k3','k4','k5','k6','k7','k8','k9','k10','k11','k12','k13','k14'],'score2')">Ver mi puntaje (14 preguntas)</button>
+</section>
+
+<footer>
+  Preparación para Prueba Escrita II Periodo · Español Duodécimo · 23 de junio, 2026
+</footer>
+
+<script>
+  const answers = {};
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function check(btn, qid, isCorrect, explanation) {
+    if (answers[qid] !== undefined) return;
+    answers[qid] = isCorrect;
+    const block = document.getElementById(qid);
+    const allBtns = block.querySelectorAll('.opt-btn');
+    allBtns.forEach(b => b.disabled = true);
+    if (isCorrect) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      allBtns.forEach(b => { if (b.dataset.correct === 'true') b.classList.add('correct'); });
+    }
+    const fb = document.getElementById('fb-' + qid);
+    fb.innerHTML = explanation;
+    fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'err');
+  }
+
+  function checkOpen(qid) {
+    const val = document.getElementById('open-' + qid).value.trim();
+    const fb = document.getElementById('fb-' + qid);
+    if (!val) {
+      fb.innerHTML = '⚠️ Por favor escribe tu párrafo antes de ver el modelo.';
+      fb.className = 'feedback show err';
+      return;
+    }
+    const modelos = {
+      'k15': `<strong>Modelo de respuesta:</strong><br><br>
+      En <em>La Metamorfosis</em>, el abandono familiar constituye la verdadera tragedia de Gregor Samsa. Cuando Grete declara "hay que intentar deshacerse de eso", queda expuesto que el amor familiar estaba condicionado únicamente al aporte económico de Gregor. Este momento representa la ruptura definitiva: Gregor ya no es un ser humano para su familia, sino un obstáculo. Desde la perspectiva expresionista y vanguardista, Kafka denuncia la frialdad de las relaciones interpersonales en el capitalismo, donde el individuo pierde todo valor en el momento en que deja de ser productivo.`
+    };
+    fb.innerHTML = modelos[qid] || '<strong>Modelo:</strong> Recuerda incluir afirmación, cita, análisis y contexto vanguardista.';
+    fb.className = 'feedback show ok';
+  }
+
+  function submitSection(sectionId, qids, scoreBannerId) {
+    let correct = 0;
+    qids.forEach(qid => { if (answers[qid] === true) correct++; });
+    const total = qids.length;
+    const pct = Math.round((correct / total) * 100);
+    const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '📚' : '💪';
+    const banner = document.getElementById(scoreBannerId);
+    banner.innerHTML = `${emoji} Puntaje: <span>${correct} / ${total}</span> correctas (${pct}%)`;
+    banner.className = 'score-banner show';
+    banner.scrollIntoView({behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
