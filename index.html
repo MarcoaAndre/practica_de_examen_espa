@@ -185,10 +185,10 @@
     <p class="q-label">Pregunta 1 · Sustitución</p>
     <p class="q-text">"El libro <em>que no tiene fin</em> me fascina." — Elige la sustitución correcta.</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s1',false,'Aunque cercano, <em>inacabable</em> es menos preciso que <em>interminable</em> para "que no tiene fin".')">El libro <strong>inacabable</strong> me fascina.</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s1',true,'¡Correcto! <em>Interminable</em> equivale perfectamente a "que no tiene fin".')">El libro <strong>interminable</strong> me fascina.</button>
-      <button class="opt-btn" onclick="check(this,'s1',false,'"Sin páginas" cambia el significado original.')">El libro <strong>sin páginas</strong> me fascina.</button>
-      <button class="opt-btn" onclick="check(this,'s1',false,'Esta opción sigue siendo una subordinada, no la sustituye.')">El libro <strong>que fue escrito</strong> me fascina.</button>
+      <button class="opt-btn" data-qid="s1" data-correct="false" onclick="pick(this)">El libro <strong>inacabable</strong> me fascina.</button>
+      <button class="opt-btn" data-qid="s1" data-correct="true"  onclick="pick(this)">El libro <strong>interminable</strong> me fascina.</button>
+      <button class="opt-btn" data-qid="s1" data-correct="false" onclick="pick(this)">El libro <strong>sin páginas</strong> me fascina.</button>
+      <button class="opt-btn" data-qid="s1" data-correct="false" onclick="pick(this)">El libro <strong>que fue escrito</strong> me fascina.</button>
     </div>
     <div class="feedback" id="fb-s1"></div>
   </div>
@@ -197,10 +197,10 @@
     <p class="q-label">Pregunta 2 · Sustitución con participio</p>
     <p class="q-text">"Los documentos <em>que llegaron ayer</em> están sobre la mesa."</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s2',false,'"Importantes" no equivale a "que llegaron ayer".')">Los documentos <strong>importantes</strong> están sobre la mesa.</button>
-      <button class="opt-btn" onclick="check(this,'s2',false,'"Recientes" no especifica que llegaron exactamente ayer.')">Los documentos <strong>recientes</strong> están sobre la mesa.</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s2',true,'¡Correcto! El participio <em>llegados ayer</em> sustituye la subordinada con precisión.')">Los documentos <strong>llegados ayer</strong> están sobre la mesa.</button>
-      <button class="opt-btn" onclick="check(this,'s2',false,'"Urgentes" agrega un significado que no estaba en el original.')">Los documentos <strong>urgentes</strong> están sobre la mesa.</button>
+      <button class="opt-btn" data-qid="s2" data-correct="false" onclick="pick(this)">Los documentos <strong>importantes</strong> están sobre la mesa.</button>
+      <button class="opt-btn" data-qid="s2" data-correct="false" onclick="pick(this)">Los documentos <strong>recientes</strong> están sobre la mesa.</button>
+      <button class="opt-btn" data-qid="s2" data-correct="true"  onclick="pick(this)">Los documentos <strong>llegados ayer</strong> están sobre la mesa.</button>
+      <button class="opt-btn" data-qid="s2" data-correct="false" onclick="pick(this)">Los documentos <strong>urgentes</strong> están sobre la mesa.</button>
     </div>
     <div class="feedback" id="fb-s2"></div>
   </div>
@@ -209,10 +209,10 @@
     <p class="q-label">Pregunta 3 · Sustitución</p>
     <p class="q-text">"La profesora <em>que enseña con dedicación</em> inspira a sus alumnos."</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s3',false,'"Experta" no captura la idea de dedicación en la enseñanza.')">La profesora <strong>experta</strong> inspira a sus alumnos.</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s3',true,'¡Correcto! <em>Dedicada</em> recoge exactamente el significado de "que enseña con dedicación".')">La profesora <strong>dedicada</strong> inspira a sus alumnos.</button>
-      <button class="opt-btn" onclick="check(this,'s3',false,'"Amable" no equivale a "que enseña con dedicación".')">La profesora <strong>amable</strong> inspira a sus alumnos.</button>
-      <button class="opt-btn" onclick="check(this,'s3',false,'Esta opción sigue siendo una subordinada diferente.')">La profesora <strong>que trabaja mucho</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" data-qid="s3" data-correct="false" onclick="pick(this)">La profesora <strong>experta</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" data-qid="s3" data-correct="true"  onclick="pick(this)">La profesora <strong>dedicada</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" data-qid="s3" data-correct="false" onclick="pick(this)">La profesora <strong>amable</strong> inspira a sus alumnos.</button>
+      <button class="opt-btn" data-qid="s3" data-correct="false" onclick="pick(this)">La profesora <strong>que trabaja mucho</strong> inspira a sus alumnos.</button>
     </div>
     <div class="feedback" id="fb-s3"></div>
   </div>
@@ -221,10 +221,10 @@
     <p class="q-label">Pregunta 4 · Tipo de subordinada</p>
     <p class="q-text">¿Cuál de las siguientes oraciones contiene una subordinada adjetiva <strong>explicativa</strong>?</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s4',false,'Sin comas: es especificativa; limita a cuáles alumnos se refiere.')">Los alumnos <em>que estudian</em> aprueban.</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s4',true,'¡Correcto! Las comas indican que es explicativa: añade información extra sobre todos los alumnos.')">Los alumnos, <em>que estudian mucho</em>, aprueban.</button>
-      <button class="opt-btn" onclick="check(this,'s4',false,'Esta oración no tiene ninguna subordinada adjetiva.')">Los alumnos aprueban siempre.</button>
-      <button class="opt-btn" onclick="check(this,'s4',false,'Esta es una oración coordinada copulativa, no subordinada adjetiva.')">Los alumnos estudian y aprueban.</button>
+      <button class="opt-btn" data-qid="s4" data-correct="false" onclick="pick(this)">Los alumnos <em>que estudian</em> aprueban.</button>
+      <button class="opt-btn" data-qid="s4" data-correct="true"  onclick="pick(this)">Los alumnos, <em>que estudian mucho</em>, aprueban.</button>
+      <button class="opt-btn" data-qid="s4" data-correct="false" onclick="pick(this)">Los alumnos aprueban siempre.</button>
+      <button class="opt-btn" data-qid="s4" data-correct="false" onclick="pick(this)">Los alumnos estudian y aprueban.</button>
     </div>
     <div class="feedback" id="fb-s4"></div>
   </div>
@@ -233,10 +233,10 @@
     <p class="q-label">Pregunta 5 · Pronombre relativo</p>
     <p class="q-text">Completa con el pronombre relativo correcto:<br>"La ciudad ___ nació Kafka fue Praga."</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s5',false,'"Que" introduce personas o cosas, pero para referirse al lugar de nacimiento la opción correcta es otra.')">que</button>
-      <button class="opt-btn" onclick="check(this,'s5',false,'"Quien" se usa exclusivamente para personas.')">quien</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s5',true,'¡Correcto! "Donde" introduce lugares como antecedente.')">donde</button>
-      <button class="opt-btn" onclick="check(this,'s5',false,'"Cuyo" expresa posesión y no es adecuado aquí.')">cuyo</button>
+      <button class="opt-btn" data-qid="s5" data-correct="false" onclick="pick(this)">que</button>
+      <button class="opt-btn" data-qid="s5" data-correct="false" onclick="pick(this)">quien</button>
+      <button class="opt-btn" data-qid="s5" data-correct="true"  onclick="pick(this)">donde</button>
+      <button class="opt-btn" data-qid="s5" data-correct="false" onclick="pick(this)">cuyo</button>
     </div>
     <div class="feedback" id="fb-s5"></div>
   </div>
@@ -245,10 +245,10 @@
     <p class="q-label">Pregunta 6 · Sustitución</p>
     <p class="q-text">"Un hombre <em>que no tiene miedo</em> enfrenta cualquier reto."</p>
     <div class="options">
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s6',true,'¡Correcto! <em>Intrépido</em> (o <em>valiente</em>) equivale perfectamente a "que no tiene miedo".')">Un hombre <strong>intrépido</strong> enfrenta cualquier reto.</button>
-      <button class="opt-btn" onclick="check(this,'s6',false,'"Fuerte" no equivale exactamente a "sin miedo".')">Un hombre <strong>fuerte</strong> enfrenta cualquier reto.</button>
-      <button class="opt-btn" onclick="check(this,'s6',false,'"Inteligente" no está relacionado con la ausencia de miedo.')">Un hombre <strong>inteligente</strong> enfrenta cualquier reto.</button>
-      <button class="opt-btn" onclick="check(this,'s6',false,'Esta opción sigue siendo una subordinada, no la sustituye.')">Un hombre <strong>que es valiente</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" data-qid="s6" data-correct="true"  onclick="pick(this)">Un hombre <strong>intrépido</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" data-qid="s6" data-correct="false" onclick="pick(this)">Un hombre <strong>fuerte</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" data-qid="s6" data-correct="false" onclick="pick(this)">Un hombre <strong>inteligente</strong> enfrenta cualquier reto.</button>
+      <button class="opt-btn" data-qid="s6" data-correct="false" onclick="pick(this)">Un hombre <strong>que es valiente</strong> enfrenta cualquier reto.</button>
     </div>
     <div class="feedback" id="fb-s6"></div>
   </div>
@@ -257,10 +257,10 @@
     <p class="q-label">Pregunta 7 · Pronombre relativo (posesión)</p>
     <p class="q-text">Selecciona el pronombre correcto:<br>"La escritora ___ novelas admiro ganó el premio."</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s7',false,'"Que" no expresa posesión.')">que</button>
-      <button class="opt-btn" onclick="check(this,'s7',false,'"Quien" es para personas, pero no expresa posesión.')">quien</button>
-      <button class="opt-btn" onclick="check(this,'s7',false,'"Donde" es para lugares.')">donde</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s7',true,'¡Correcto! "Cuyas" expresa posesión y concuerda en género y número con "novelas" (femenino plural).')">cuyas</button>
+      <button class="opt-btn" data-qid="s7" data-correct="false" onclick="pick(this)">que</button>
+      <button class="opt-btn" data-qid="s7" data-correct="false" onclick="pick(this)">quien</button>
+      <button class="opt-btn" data-qid="s7" data-correct="false" onclick="pick(this)">donde</button>
+      <button class="opt-btn" data-qid="s7" data-correct="true"  onclick="pick(this)">cuyas</button>
     </div>
     <div class="feedback" id="fb-s7"></div>
   </div>
@@ -269,10 +269,10 @@
     <p class="q-label">Pregunta 8 · Sustitución con participio</p>
     <p class="q-text">"La carta <em>que fue escrita a mano</em> llegó a tiempo."</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s8',false,'"Urgente" agrega significado que no estaba en el original.')">La carta <strong>urgente</strong> llegó a tiempo.</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s8',true,'¡Correcto! <em>Manuscrita</em> (escrita a mano) sustituye perfectamente la subordinada adjetiva.')">La carta <strong>manuscrita</strong> llegó a tiempo.</button>
-      <button class="opt-btn" onclick="check(this,'s8',false,'"Antigua" no equivale a "escrita a mano".')">La carta <strong>antigua</strong> llegó a tiempo.</button>
-      <button class="opt-btn" onclick="check(this,'s8',false,'Esta sigue siendo una subordinada diferente.')">La carta <strong>que era bonita</strong> llegó a tiempo.</button>
+      <button class="opt-btn" data-qid="s8" data-correct="false" onclick="pick(this)">La carta <strong>urgente</strong> llegó a tiempo.</button>
+      <button class="opt-btn" data-qid="s8" data-correct="true"  onclick="pick(this)">La carta <strong>manuscrita</strong> llegó a tiempo.</button>
+      <button class="opt-btn" data-qid="s8" data-correct="false" onclick="pick(this)">La carta <strong>antigua</strong> llegó a tiempo.</button>
+      <button class="opt-btn" data-qid="s8" data-correct="false" onclick="pick(this)">La carta <strong>que era bonita</strong> llegó a tiempo.</button>
     </div>
     <div class="feedback" id="fb-s8"></div>
   </div>
@@ -281,10 +281,10 @@
     <p class="q-label">Pregunta 9 · Identificación del antecedente</p>
     <p class="q-text">En la oración "Kafka escribió una novela <em>que cambió la literatura</em>", ¿cuál es el <strong>antecedente</strong> del pronombre relativo?</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s9',false,'"Kafka" es el sujeto de la oración principal, no el antecedente del relativo.')">Kafka</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s9',true,'¡Correcto! "novela" es el sustantivo al que se refiere el pronombre relativo "que".')">novela</button>
-      <button class="opt-btn" onclick="check(this,'s9',false,'"literatura" es el complemento de la subordinada, no el antecedente.')">literatura</button>
-      <button class="opt-btn" onclick="check(this,'s9',false,'"que" es el pronombre relativo mismo, no el antecedente.')">que</button>
+      <button class="opt-btn" data-qid="s9" data-correct="false" onclick="pick(this)">Kafka</button>
+      <button class="opt-btn" data-qid="s9" data-correct="true"  onclick="pick(this)">novela</button>
+      <button class="opt-btn" data-qid="s9" data-correct="false" onclick="pick(this)">literatura</button>
+      <button class="opt-btn" data-qid="s9" data-correct="false" onclick="pick(this)">que</button>
     </div>
     <div class="feedback" id="fb-s9"></div>
   </div>
@@ -293,10 +293,10 @@
     <p class="q-label">Pregunta 10 · Especificativa vs. Explicativa</p>
     <p class="q-text">¿Cuál es la diferencia principal entre una subordinada adjetiva <strong>especificativa</strong> y una <strong>explicativa</strong>?</p>
     <div class="options">
-      <button class="opt-btn" onclick="check(this,'s10',false,'Ambas pueden referirse a personas o cosas; eso no las distingue.')">La especificativa se refiere a personas y la explicativa a cosas.</button>
-      <button class="opt-btn" onclick="check(this,'s10',false,'No es una diferencia de pronombres relativos sino de función y puntuación.')">La especificativa usa "que" y la explicativa usa "quien".</button>
-      <button class="opt-btn" data-correct="true" onclick="check(this,'s10',true,'¡Correcto! La especificativa (sin comas) restringe el significado del antecedente; la explicativa (con comas) solo añade información adicional.')">La especificativa limita el significado del antecedente; la explicativa añade información extra y va entre comas.</button>
-      <button class="opt-btn" onclick="check(this,'s10',false,'El tiempo verbal no es el criterio diferenciador.')">La especificativa está en presente y la explicativa en pasado.</button>
+      <button class="opt-btn" data-qid="s10" data-correct="false" onclick="pick(this)">La especificativa se refiere a personas y la explicativa a cosas.</button>
+      <button class="opt-btn" data-qid="s10" data-correct="false" onclick="pick(this)">La especificativa usa "que" y la explicativa usa "quien".</button>
+      <button class="opt-btn" data-qid="s10" data-correct="true"  onclick="pick(this)">La especificativa limita el significado del antecedente; la explicativa añade información extra y va entre comas.</button>
+      <button class="opt-btn" data-qid="s10" data-correct="false" onclick="pick(this)">La especificativa está en presente y la explicativa en pasado.</button>
     </div>
     <div class="feedback" id="fb-s10"></div>
   </div>
